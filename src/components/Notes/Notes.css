@@ -1,0 +1,305 @@
+li {
+  width: 100%;
+}
+
+.note-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.note-item {
+  background: linear-gradient(
+    145deg,
+    rgba(40, 40, 60, 0.9),
+    rgba(25, 25, 35, 0.95)
+  );
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  min-height: 180px;
+}
+
+.note-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(106, 17, 203, 0.1) 0%,
+    rgba(37, 117, 252, 0.05) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.note-item:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(106, 17, 203, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  border-color: rgba(106, 17, 203, 0.3);
+}
+
+.note-item:hover::before {
+  opacity: 1;
+}
+
+.note-item.finished {
+  opacity: 0.8;
+  position: relative;
+  text-decoration: line-through;
+}
+
+.note-item.finished::after {
+  content: "✓ Finished";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.note-item-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+  margin-bottom: 20px;
+}
+
+.note-title {
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin: 0;
+  color: #ffffff;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.note-item.finished .note-title {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.note-date {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.note-date::before {
+  content: "📅";
+  font-size: 0.8rem;
+}
+
+.note-description {
+  color: #cbd5e1;
+  font-size: 3px;
+  line-height: 1.6;
+  margin-top: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-item.finished .note-description {
+  opacity: 0.6;
+}
+
+.note-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+button{
+  display: flex;
+  flex-direction: row;
+}
+.delete-button,
+.finished-button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.delete-button::before,
+.edit-button::before,
+.finished-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.delete-button:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+  transform: rotate(8deg) scale(1.1);
+}
+
+.edit-button:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.4);
+  transform: scale(1.1);
+}
+
+.finished-button:hover {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.4);
+  transform: scale(1.1);
+}
+
+.note-item.finished .finished-button {
+  background: rgba(16, 185, 129, 0.3);
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+.fas,
+.fa-solid {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  transition: all 0.3s ease;
+}
+
+.delete-button:hover .fas.fa-trash {
+  color: #ef4444;
+  transform: scale(1.2);
+}
+
+.edit-button:hover .fa-solid.fa-pen-to-square {
+  color: #3b82f6;
+  transform: scale(1.2);
+}
+
+.finished-button:hover .fa-solid.fa-check {
+  color: #10b981;
+  transform: scale(1.2);
+}
+
+.note-item.finished .fa-solid.fa-check {
+  color: #10b981;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.note-item {
+  animation: slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.note-item.priority-high {
+  border-left: 4px solid #ef4444;
+}
+
+.note-item.priority-medium {
+  border-left: 4px solid #f59e0b;
+}
+
+.note-item.priority-low {
+  border-left: 4px solid #3b82f6;
+}
+
+.note-status {
+  position: absolute;
+  top: 15px;
+  left: -8px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  font-size: 0.7rem;
+  padding: 4px 12px;
+  border-radius: 0 12px 12px 0;
+  font-weight: 600;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .note-list {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+  }
+
+  .note-item {
+    padding: 18px;
+    min-height: 160px;
+  }
+
+  .note-actions {
+    gap: 8px;
+  }
+
+  .delete-button,
+  .edit-button,
+  .finished-button {
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .note-list {
+    grid-template-columns: 1fr;
+  }
+}
